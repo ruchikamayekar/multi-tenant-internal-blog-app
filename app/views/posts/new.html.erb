@@ -1,0 +1,45 @@
+<!-- app/views/posts/new.html.erb -->
+
+<div class="max-w-3xl mx-auto px-6 py-10">
+
+<h1 class="text-3xl font-bold mb-8">
+  Create New Post
+</h1>
+
+<%= form_with model: @post do |form| %>
+
+  <div class="mb-6">
+
+    <%= form.label :title,
+        class: "block text-sm font-medium mb-2" %>
+
+    <%= form.text_field :title,
+        class: "w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500" %>
+
+  </div>
+
+  <div class="mb-6">
+
+    <%= form.label :body,
+        class: "block text-sm font-medium mb-2" %>
+
+    <%= form.text_area :body,
+        rows: 10,
+        class: "w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500" %>
+
+  </div>
+
+  <div class="mb-6 flex items-center gap-2">
+
+    <%= form.check_box :published %>
+
+    <%= form.label :published, "Publish post" %>
+
+  </div>
+
+  <%= form.submit "Save Post",
+      class: "bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 cursor-pointer" %>
+
+<% end %>
+
+</div>
