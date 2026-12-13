@@ -24,6 +24,10 @@ class Post < ApplicationRecord
     slug
   end
 
+  def published?
+    published_at.present? && published_at <= Time.current
+  end
+
   private
 
   def generate_slug
