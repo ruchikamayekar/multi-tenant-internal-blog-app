@@ -1,0 +1,19 @@
+<h1 class="text-3xl font-bold mb-8 text-center">
+  Edit Post
+</h1>
+
+<% if @post.errors.any? %>
+  <div class="max-w-3xl mx-auto px-6 py-4 mb-6 bg-red-50 border border-red-200 rounded-lg">
+    <h3 class="font-semibold text-red-700 mb-2">
+      Please fix the following errors:
+    </h3>
+
+    <ul class="list-disc pl-5 text-sm text-red-600">
+      <% @post.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= render "form", post: @post %>
