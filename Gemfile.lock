@@ -413,9 +413,9 @@ DEPENDENCIES
   bundler-audit
   capybara
   debug
-  image_processing (~> 2.2)
   devise (~> 5.0)
   faker
+  image_processing (~> 2.2)
   importmap-rails
   jbuilder
   kamal
