@@ -4,7 +4,12 @@ class Users::SessionsController < Devise::SessionsController
   layout "devise"
   respond_to :html, :json
 
-  private
+  protected
+  def after_sign_out_path_for(resource_or_scope)
+    new_user_session_path
+  end
+
+  # private
 
   # def respond_with(resource, _opts = {})
   #   respond_to do |format|
