@@ -1,0 +1,32 @@
+<nav class="bg-white border-b border-gray-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center h-16">
+
+      <!-- App name -->
+      <%= link_to "Blogosphere", root_path,
+          class: "text-xl font-bold text-gray-900" %>
+
+      <!-- Navigation links -->
+      <div class="ml-10 flex items-center gap-6">
+        <%= link_to "New Blog", new_post_path,
+            class: "text-sm font-medium text-gray-600 hover:text-blue-600" %>
+
+        <%= link_to "All Blogs", posts_path,
+            class: "text-sm font-medium text-gray-600 hover:text-blue-600" %>
+      </div>
+
+      <!-- Authentication -->
+      <div class="ml-auto">
+        <% if user_signed_in? %>
+          <%= button_to "Log Out", destroy_user_session_path,
+              method: :delete,
+              class: "text-sm font-medium text-gray-600 hover:text-red-600" %>
+        <% else %>
+          <%= link_to "Log In", new_user_session_path,
+              class: "text-sm font-medium text-gray-600 hover:text-blue-600" %>
+        <% end %>
+      </div>
+
+    </div>
+  </div>
+</nav>
