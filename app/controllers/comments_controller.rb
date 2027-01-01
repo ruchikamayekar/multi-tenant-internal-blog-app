@@ -10,7 +10,7 @@ class CommentsController < ApplicationController
 
   def create
     @comment = @post.comments.build(
-      comment_params.merge(user: current_user)
+      comment_params.merge(user: current_user, tenant_id: current_user.tenant_id)
     )
 
     respond_to do |format|
